@@ -1,69 +1,63 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class fetchData extends StatelessWidget {
   const fetchData({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return StreamBuilder(
+   Widget build(BuildContext context) {
+   
+ return Material(
+ child:  StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance.collection('User').snapshots(),
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const Center(child: Text("Error fetching data",style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold,),));
+        }
         if (!snapshot.hasData) {
-          return const Center(child: Text('Loading'));
+          return const Center(child: CircularProgressIndicator());
         }
         final data = snapshot.data!.docs;
-        return Center(          child: Column(
-            children: [
-              const Text(
-                'Users :',
-                style: TextStyle(
-                  color: Colors.blueAccent,
-                  decoration: TextDecoration.underline,
-                  fontWeight: FontWeight.bold,
-                  decorationColor: Colors.blue,
-                ),
+
+        return ListView.builder(
+          padding: const EdgeInsets.all(5.0),
+          itemCount: data.length,
+          itemBuilder: (context, index) {
+            final newdata = data[index];
+            final name = newdata['name'];
+            return ListTile(
+              title: Text(name, style: 
+              TextStyle(
+                color: Color(0xFF494851),
+                fontSize: 20,
+                decoration: TextDecoration.underline,
+                decorationColor: Color.fromARGB(255, 29, 29, 29),
+                fontWeight: FontWeight.bold,
+                decorationThickness: 2.3,
+              )
               ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                  children: data.map((doc) {
-                    return SizedBox(
-                      height: 90,
-                      width: double.infinity,
-                      child: Card(
-                        margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
-                        child: Center(
-                          child: ListTile(
-                            title: const Text(
-                              'Fetched User',
-                              style: TextStyle(
-                                color: Colors.blueAccent,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                              ),
-                            ),
-                            subtitle: Padding(
-                              padding: const EdgeInsets.only(top: 4.0),
-                              child: Text(
-                                '${doc['email']}',
-                                style: const TextStyle(
-                                  color: Colors.black87,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.edit),
+                    onPressed: () {
+                      // Handle edit action
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete),
+                    onPressed: () {
+                      // Handle delete action
+                    },
+                  ),
+                ],
               ),
-            ],
-          ),
+            );
+          },
         );
       },
-    );
+    )
+ );
   }
 }
