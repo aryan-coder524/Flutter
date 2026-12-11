@@ -17,17 +17,19 @@ void main() async {
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key  });
+  const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    Scaffold(appBar: AppBar(title: Text('Users'),),);
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: fetchData()
     );
   }
 }
 // --After Copying--
+
 // flutter updrate
 // flutter pub get 
 
@@ -38,3 +40,9 @@ class MainApp extends StatelessWidget {
 // 3. dart pub global activate flutterfire_cli
 // 4. flutter pub add firebase_core cloud_firestore
 // 5. flutterfire configure 
+
+// --Git Push--
+
+// 1. git add .
+// 2. git commit -m " "
+// 3. git push
