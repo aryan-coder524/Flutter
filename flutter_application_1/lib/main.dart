@@ -21,7 +21,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Scaffold(appBar: AppBar(title: Text('Users'),),);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: fetchData()
@@ -29,7 +28,6 @@ class MainApp extends StatelessWidget {
   }
 }
 // --After Copying--
-
 // flutter updrate
 // flutter pub get 
 

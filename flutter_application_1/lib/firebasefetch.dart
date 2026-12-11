@@ -37,8 +37,7 @@ void confirmDelete(BuildContext context,String docID) {
 
   @override
    Widget build(BuildContext context) {
-   
- return Material(
+    return Material(
     child:  StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance.collection('User').snapshots(),
       builder: (context, snapshot) {
